@@ -1,0 +1,85 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		B0000000000000000000000E /* BudgetLogic.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BudgetLogic.swift; sourceTree = "<group>"; };
+		B0000000000000000000000F /* BudgetLogic.swift in Sources */ = { isa = PBXBuildFile; fileRef = B0000000000000000000000E /* BudgetLogic.swift */; };
+		B00000000000000000000010 /* CardsView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsView.swift; sourceTree = "<group>"; };
+		B00000000000000000000011 /* CardsView.swift in Sources */ = { isa = PBXBuildFile; fileRef = B00000000000000000000010 /* CardsView.swift */; };
+		B00000000000000000000012 /* KreditkaApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KreditkaApp.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* KreditkaApp.swift in Sources */ = { isa = PBXBuildFile; fileRef = B00000000000000000000012 /* KreditkaApp.swift */; };
+		B00000000000000000000014 /* Models.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B00000000000000000000015 /* Models.swift in Sources */ = { isa = PBXBuildFile; fileRef = B00000000000000000000014 /* Models.swift */; };
+		B00000000000000000000016 /* PaymentSchedule.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentSchedule.swift; sourceTree = "<group>"; };
+		B00000000000000000000017 /* PaymentSchedule.swift in Sources */ = { isa = PBXBuildFile; fileRef = B00000000000000000000016 /* PaymentSchedule.swift */; };
+		B00000000000000000000018 /* WeekView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeekView.swift; sourceTree = "<group>"; };
+		B00000000000000000000019 /* WeekView.swift in Sources */ = { isa = PBXBuildFile; fileRef = B00000000000000000000018 /* WeekView.swift */; };
+		B0000000000000000000001A /* Sparkle in Frameworks */ = { isa = PBXBuildFile; productRef = B0000000000000000000001B /* Sparkle */; };
+		B0000000000000000000001B /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B0000000000000000000001C /* Sparkle package */;
+			productName = Sparkle;
+		};
+		B0000000000000000000001C /* Sparkle package */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = { kind = exactVersion; version = 2.10.1; };
+		};
+		B0000000000000000000001D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ( B0000000000000000000001A /* Sparkle in Frameworks */, );
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0000000000000000000001E /* Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B0000000000000000000001F /* Kreditka.entitlements */ = { isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Kreditka.entitlements; sourceTree = "<group>"; };
+		B00000000000000000000005 /* App */ = { isa = PBXFileReference; explicitFileType = wrapper.application; path = Kreditka.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00000000000000000000002 /* Main */ = { isa = PBXGroup; children = ( B00000000000000000000003 /* Sources */, B00000000000000000000004 /* Products */, ); sourceTree = "<group>"; };
+		B00000000000000000000003 /* Sources */ = { isa = PBXGroup; children = ( B0000000000000000000000E /* BudgetLogic.swift */, B00000000000000000000010 /* CardsView.swift */, B00000000000000000000012 /* KreditkaApp.swift */, B00000000000000000000014 /* Models.swift */, B00000000000000000000016 /* PaymentSchedule.swift */, B00000000000000000000018 /* WeekView.swift */, B0000000000000000000001E /* Info.plist */, B0000000000000000000001F /* Kreditka.entitlements */, ); path = Kreditka; sourceTree = "<group>"; };
+		B00000000000000000000004 /* Products */ = { isa = PBXGroup; children = ( B00000000000000000000005 /* App */, ); name = Products; sourceTree = "<group>"; };
+		B00000000000000000000007 /* Swift */ = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( B0000000000000000000000F /* BudgetLogic.swift in Sources */, B00000000000000000000011 /* CardsView.swift in Sources */, B00000000000000000000013 /* KreditkaApp.swift in Sources */, B00000000000000000000015 /* Models.swift in Sources */, B00000000000000000000017 /* PaymentSchedule.swift in Sources */, B00000000000000000000019 /* WeekView.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		B00000000000000000000006 /* Target */ = { isa = PBXNativeTarget; buildConfigurationList = B00000000000000000000009 /* TargetConfigs */; buildPhases = ( B00000000000000000000007 /* Swift */, B0000000000000000000001D /* Frameworks */, ); buildRules = (); dependencies = (); name = Kreditka; packageProductDependencies = ( B0000000000000000000001B /* Sparkle */, ); productName = Kreditka; productReference = B00000000000000000000005 /* App */; productType = "com.apple.product-type.application"; };
+		B00000000000000000000001 /* Project */ = { isa = PBXProject; buildConfigurationList = B00000000000000000000008 /* ProjectConfigs */; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; hasScannedForEncodings = 0; knownRegions = (ru, en, Base); mainGroup = B00000000000000000000002 /* Main */; packageReferences = ( B0000000000000000000001C /* Sparkle package */, ); productRefGroup = B00000000000000000000004 /* Products */; projectDirPath = ""; projectRoot = ""; targets = ( B00000000000000000000006 /* Target */, ); };
+		B0000000000000000000000A /* ProjectDebug */ = { isa = XCBuildConfiguration; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		B0000000000000000000000B /* ProjectRelease */ = { isa = XCBuildConfiguration; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_VERSION = 5.0; }; name = Release; };
+		B00000000000000000000008 /* ProjectConfigs */ = { isa = XCConfigurationList; buildConfigurations = ( B0000000000000000000000A /* ProjectDebug */, B0000000000000000000000B /* ProjectRelease */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		B0000000000000000000000C /* TargetDebug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Kreditka/Kreditka.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = Kreditka/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/../Frameworks", );
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.kreditka.budget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		B0000000000000000000000D /* TargetRelease */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Kreditka/Kreditka.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = Kreditka/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/../Frameworks", );
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.kreditka.budget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		B00000000000000000000009 /* TargetConfigs */ = { isa = XCConfigurationList; buildConfigurations = ( B0000000000000000000000C /* TargetDebug */, B0000000000000000000000D /* TargetRelease */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = B00000000000000000000001 /* Project */;
+}
