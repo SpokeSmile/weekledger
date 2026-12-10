@@ -15,6 +15,17 @@ final class WeekPlan {
 }
 
 @Model
+final class RecurringLimits {
+    @Attribute(.unique) var startMonday: Date
+    var limits: [String: Int64]
+
+    init(startMonday: Date, limits: [String: Int64]) {
+        self.startMonday = startMonday
+        self.limits = limits
+    }
+}
+
+@Model
 final class Expense {
     var date: Date
     var category: String
@@ -115,7 +126,7 @@ enum LedgerError: LocalizedError {
 
 enum Ledger {
     static func makeContainer(url: URL? = nil, inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema([WeekPlan.self, Expense.self, CreditCard.self, PaymentRecord.self])
+        let schema = Schema([WeekPlan.self, RecurringLimits.self, Expense.self, CreditCard.self, PaymentRecord.self])
         let configuration: ModelConfiguration
         if let url {
             configuration = ModelConfiguration("Kreditka", schema: schema, url: url, cloudKitDatabase: .none)
@@ -134,6 +145,47 @@ enum Ledger {
         } catch {
             context.rollback()
             throw error
+        }
+    }
+
+    static func saveWeekPlan(
+        monday: Date,
+        income: Int64,
+        limits: [String: Int64],
+        repeatsLimits: Bool,
+        context: ModelContext
+    ) throws {
+        try save(context) {
+            let plans = FetchDescriptor<WeekPlan>(predicate: #Predicate { $0.monday == monday })
+            let plan = try context.fetch(plans).first
+            var rules = FetchDescriptor<RecurringLimits>(
+                predicate: #Predicate { $0.startMonday <= monday },
+                sortBy: [SortDescriptor(\.startMonday, order: .reverse)]
+            )
+            rules.fetchLimit = 1
+            let rule = try context.fetch(rules).first
+            let overrides: [String: Int64]
+
+            if repeatsLimits {
+                if let rule, rule.startMonday == monday {
+                    rule.limits = limits
+                } else {
+                    context.insert(RecurringLimits(startMonday: monday, limits: limits))
+                }
+                overrides = [:]
+            } else {
+                // Saving salary alone should keep inherited limits linked to the rule.
+                overrides = limits.filter { category, amount in
+                    amount != (rule?.limits[category] ?? 0) || amount == plan?.limits[category]
+                }
+            }
+
+            if let plan {
+                plan.income = income
+                plan.limits = overrides
+            } else {
+                context.insert(WeekPlan(monday: monday, income: income, limits: overrides))
+            }
         }
     }
 

@@ -4,6 +4,7 @@ import SwiftUI
 struct WeekView: View {
     @Environment(\.modelContext) private var context
     @Query private var plans: [WeekPlan]
+    @Query(sort: \RecurringLimits.startMonday, order: .reverse) private var recurringRules: [RecurringLimits]
     @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
     @Query private var cards: [CreditCard]
     @Query private var payments: [PaymentRecord]
@@ -15,6 +16,7 @@ struct WeekView: View {
     var body: some View {
         let range = FinanceCalendar.interval(start: monday)
         let plan = plans.first { $0.monday == monday }
+        let recurringLimits = recurringRules.first { $0.startMonday <= monday }?.limits ?? [:]
         let weekExpenses = expenses.filter { range.contains($0.date) }
         let actual = payments.compactMap { payment -> Int64? in
             guard let date = payment.paidDate, range.contains(date) else { return nil }
@@ -23,7 +25,8 @@ struct WeekView: View {
         let planned = cards.flatMap { card in
             PaymentSchedule(card: card, records: payments).payments(in: range).map(\.amount)
         }
-        let totals = WeekSummary(plan: plan, expenses: weekExpenses, actualPayments: actual, plannedPayments: planned)
+        let totals = WeekSummary(plan: plan, recurringLimits: recurringLimits, expenses: weekExpenses,
+                                 actualPayments: actual, plannedPayments: planned)
 
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
@@ -60,7 +63,7 @@ struct WeekView: View {
         .sheet(item: $editor) { editor in
             switch editor {
             case .plan:
-                PlanEditor(monday: monday, plan: plan)
+                PlanEditor(monday: monday, plan: plan, categories: totals.categories)
             case let .expense(expense):
                 ExpenseEditor(range: range, expense: expense)
             }
@@ -183,15 +186,14 @@ private struct PlanEditor: View {
     @Environment(\.modelContext) private var context
     @State private var income: String
     @State private var limits: [Category: String]
+    @State private var repeatsLimits = false
     let monday: Date
-    let plan: WeekPlan?
 
-    init(monday: Date, plan: WeekPlan?) {
+    init(monday: Date, plan: WeekPlan?, categories: [CategorySummary]) {
         self.monday = monday
-        self.plan = plan
         _income = State(initialValue: plan.map { Money.input($0.income) } ?? "")
-        _limits = State(initialValue: Dictionary(uniqueKeysWithValues: Category.allCases.map { category in
-            (category, plan?.limits[category.rawValue].map(Money.input) ?? "")
+        _limits = State(initialValue: Dictionary(uniqueKeysWithValues: categories.map { row in
+            (row.category, row.limit == 0 ? "" : Money.input(row.limit))
         }))
     }
 
@@ -201,14 +203,8 @@ private struct PlanEditor: View {
         EditorSheet(title: "План недели", canSave: salary != nil && values.count == limits.count) {
             guard let salary else { return }
             let newLimits = Dictionary(uniqueKeysWithValues: values)
-            try Ledger.save(context) {
-                if let plan {
-                    plan.income = salary
-                    plan.limits = newLimits
-                } else {
-                    context.insert(WeekPlan(monday: monday, income: salary, limits: newLimits))
-                }
-            }
+            try Ledger.saveWeekPlan(monday: monday, income: salary, limits: newLimits,
+                                    repeatsLimits: repeatsLimits, context: context)
         } fields: {
             AmountField(title: "Зарплата", text: $income)
             Divider().padding(.vertical, 4)
@@ -216,6 +212,11 @@ private struct PlanEditor: View {
                 AmountField(title: category.title, text: Binding(
                     get: { limits[category] ?? "" }, set: { limits[category] = $0 }
                 ))
+            }
+            Divider().padding(.vertical, 4)
+            Picker("Применить лимиты", selection: $repeatsLimits) {
+                Text("Только на эту неделю").tag(false)
+                Text("На эту и следующие недели").tag(true)
             }
         }
     }

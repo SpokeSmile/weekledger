@@ -118,15 +118,22 @@ struct WeekSummary {
     let balance: Int64
     let unallocated: Int64
 
-    init(plan: WeekPlan?, expenses: [Expense], actualPayments: [Int64], plannedPayments: [Int64]) {
+    init(
+        plan: WeekPlan?,
+        recurringLimits: [String: Int64] = [:],
+        expenses: [Expense],
+        actualPayments: [Int64],
+        plannedPayments: [Int64]
+    ) {
         income = plan?.income ?? 0
+        let limits = recurringLimits.merging(plan?.limits ?? [:]) { _, weeklyLimit in weeklyLimit }
         var spending: [Category: Int64] = [:]
         for expense in expenses {
             let category = Category(rawValue: expense.category) ?? .other
             spending[category, default: 0] = spending[category, default: 0].addingMoney(expense.amount)
         }
         categories = Category.allCases.map { category in
-            CategorySummary(category: category, limit: plan?.limits[category.rawValue] ?? 0,
+            CategorySummary(category: category, limit: limits[category.rawValue] ?? 0,
                             spent: spending[category, default: 0])
         }
         self.expenses = Self.sum(categories.map(\.spent))
